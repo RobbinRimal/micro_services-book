@@ -1,6 +1,7 @@
 package multiplication.service;
 
 import multiplication.domain.Multiplication;
+import multiplication.domain.MultiplicationResultAttempt;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -12,4 +13,11 @@ public interface MultiplicationService {
      */
 
     Multiplication createRandomMultiplication();
+
+    /** create check if the attempt has beeb mad by user.
+     *
+     * @return boolean
+     */
+    boolean checkAttempt(final MultiplicationResultAttempt
+                                 resultAttempt);
 }

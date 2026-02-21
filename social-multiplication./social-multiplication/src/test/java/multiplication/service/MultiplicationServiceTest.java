@@ -1,6 +1,8 @@
 package multiplication.service;
 
 import multiplication.domain.Multiplication;
+import multiplication.domain.MultiplicationResultAttempt;
+import multiplication.domain.User;
 import org.junit.jupiter.api.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,7 +39,52 @@ class MultiplicationServiceTest {
 
         assertThat(multiplication.getFactorA()).isEqualTo(50);
         assertThat(multiplication.getFactorB()).isEqualTo(30);
-        assertThat(multiplication.getResult()).isEqualTo(1500);
+       // assertThat(multiplication.getResult()).isEqualTo(1500);
+
+
+    }
+
+
+    @Test
+    void checkCorrectAttempt() {
+
+        //given
+        User user=new User("ross");
+        Multiplication multiplication=new Multiplication(30,40);
+        MultiplicationResultAttempt multiplicationResultAttempt=
+                new MultiplicationResultAttempt(user,multiplication,1200);
+
+
+
+
+        //when
+     Boolean result=   multiplicationService.checkAttempt(multiplicationResultAttempt);
+
+
+        //then
+assertThat(result).isEqualTo(true);
+
+
+    }
+
+    @Test
+    void checkWrongAttempt() {
+
+        //given
+        User user=new User("ross");
+        Multiplication multiplication=new Multiplication(30,40);
+        MultiplicationResultAttempt multiplicationResultAttempt=
+                new MultiplicationResultAttempt(user,multiplication,1210);
+
+
+
+
+        //when
+        Boolean result=   multiplicationService.checkAttempt(multiplicationResultAttempt);
+
+
+        //then
+        assertThat(result).isEqualTo(false);
 
 
     }

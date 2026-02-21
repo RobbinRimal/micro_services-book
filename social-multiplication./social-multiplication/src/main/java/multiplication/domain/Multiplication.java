@@ -1,34 +1,24 @@
 package multiplication.domain;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.ToString;
 
-public class Multiplication {
-    private Integer factorA;
-    private Integer factorB;
-    private Integer result;
+/**
+ * This class represents a Multiplication (a * b).
+ */
+@RequiredArgsConstructor
+@Getter
+@ToString
+@EqualsAndHashCode
+public final class Multiplication {
 
-    public Multiplication(Integer factorA, Integer factorB) {
-        this.factorA = factorA;
-        this.factorB = factorB;
-        this.result=factorA*factorB;
-    }
 
-    public Integer getFactorA() {
-        return factorA;
-    }
+    private final int factorA;
+    private final int factorB;
 
-    public Integer getFactorB() {
-        return factorB;
-    }
 
-    public Integer getResult() {
-        return result;
-    }
-
-    @Override
-    public String toString() {
-        return "Multiplication{" +
-                "factorA=" + factorA +
-                ", factorB=" + factorB +
-                ", result=" + result +
-                '}';
+    Multiplication() {
+        this(0, 0);
     }
 }
